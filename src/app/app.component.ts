@@ -1,13 +1,29 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AgregarPalabraComponent } from './components/agregar-palabra/agregar-palabra.component';
+import { ListarPalabraComponent } from './components/listar-palabra/listar-palabra.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [AgregarPalabraComponent, ListarPalabraComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'lista-palabras';
+  listaPalabras: string[] = [];
+
+  agregarPalabra(palabra: string) {
+    this.listaPalabras.push(palabra);
+  }
+
+  editarPalabra(index: number) {
+    const nuevaPalabra = prompt('Edita la palabra:', this.listaPalabras[index]);
+    if (nuevaPalabra && nuevaPalabra.trim()) {
+      this.listaPalabras[index] = nuevaPalabra.trim();
+    }
+  }
+
+  eliminarPalabra(index: number) {
+    this.listaPalabras.splice(index, 1);
+  }
 }

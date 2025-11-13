@@ -1,0 +1,9 @@
+<div>
+  <ul>
+    <li *ngFor="let palabra of palabras; let i = index">
+      {{ palabra }} 
+      <button (click)="onEditar(i)">Editar</button>
+      <button (click)="onEliminar(i)">Eliminar</button>
+    </li>
+  </ul>
+</div>
